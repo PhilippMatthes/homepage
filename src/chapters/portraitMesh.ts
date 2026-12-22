@@ -4,7 +4,7 @@ import { themeGlsl, themeUniforms } from '../core/palette'
 import { PORTRAIT_CENTER, PORTRAIT_DEPTH, PORTRAIT_SIZE } from '../world/layout'
 
 /**
- * The cover: the real photo in full colour, displaced in 3D by its depth map
+ * The cover: the real photo in black and white, displaced in 3D by its depth map
  * (like 3Dify), reacting to the pointer; the room behind is the backdrop's
  * point cloud. It then burns away along the same noise field the point cloud
  * uses to appear, so photo and points hand over seamlessly.
@@ -101,8 +101,8 @@ export class PortraitMesh {
           // Gentle key light that follows the pointer: modulates the photo, never replaces it.
           float key = clamp((dot(n, normalize(uLightDir)) + 0.5) / 1.5, 0.0, 1.0);
 
-          vec3 photo = texture2D(uPhoto, vUv).rgb;
-          // The photo in its own colours, shaped by the key light and slightly lifted.
+          // The photo in black and white (linear luminance), shaped by the key light and slightly lifted.
+          vec3 photo = vec3(dot(texture2D(uPhoto, vUv).rgb, vec3(0.2126, 0.7152, 0.0722)));
           vec3 c = photo * mix(0.85, 1.15, key) + 0.02;
           c += uThGlow * edge * 2.2 + uThGlow * vTouch * 0.25;
           gl_FragColor = vec4(c, a * uVisible);

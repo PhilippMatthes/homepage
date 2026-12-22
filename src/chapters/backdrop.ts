@@ -1,8 +1,8 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Points, ShaderMaterial, SRGBColorSpace, Vector2 } from 'three'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Points, ShaderMaterial, Vector2 } from 'three'
 import { themeGlsl, themeUniforms } from '../core/palette'
 import { shared } from '../core/shared'
 import { PORTRAIT_CENTER, PORTRAIT_SIZE } from '../world/layout'
-import { loadPixels, sample } from './portrait'
+import { loadPixels, sample, sampleGray } from './portrait'
 
 /** Distance of the cover camera from the portrait (see the first camera key). */
 const COVER_DISTANCE = 10.6
@@ -145,12 +145,11 @@ export class Backdrop {
       pos[n * 3] = PORTRAIT_CENTER.x + (u - 0.5) * PORTRAIT_SIZE * spread
       pos[n * 3 + 1] = PORTRAIT_CENTER.y + (0.5 - v) * PORTRAIT_SIZE * spread
       pos[n * 3 + 2] = z
-      // The photo's own colour (linear, like the rest of the scene).
-      tint.setRGB(sample(photo, u, v, 0), sample(photo, u, v, 1), sample(photo, u, v, 2), SRGBColorSpace)
-      const k = 0.75 * (0.45 + 0.55 * edge)
-      col[n * 3] = k * tint.r
-      col[n * 3 + 1] = k * tint.g
-      col[n * 3 + 2] = k * tint.b
+      // The photo in black and white (linear, like the rest of the scene).
+      const g = 0.75 * (0.45 + 0.55 * edge) * sampleGray(photo, u, v, tint)
+      col[n * 3] = g
+      col[n * 3 + 1] = g
+      col[n * 3 + 2] = g
       rim[n] = 1 - smoothstep(0, 0.3, edge)
       seed[n] = Math.random()
       n++

@@ -626,7 +626,7 @@ h2 { font-size: clamp(28px, 3vw, 46px); line-height: 1.06; text-wrap: balance; }
 :is(body.no-webgl, html:not(.js) body) .eyebrow { line-height: 1.6; }
 :is(body.no-webgl, html:not(.js) body) .chapter.outro { text-align: center; }
 :is(body.no-webgl, html:not(.js) body) .chapter :is(a, summary) { pointer-events: auto; }
-:is(body.no-webgl, html:not(.js) body) .fallback-portrait { display: block; margin: 32px auto 0; border-radius: 50%; width: 160px; height: 160px; }
+:is(body.no-webgl, html:not(.js) body) .fallback-portrait { display: block; margin: 32px auto 0; border-radius: 50%; width: 160px; height: 160px; filter: grayscale(1); }
 :is(body.no-webgl, html:not(.js) body) #overlay::after { content: none; }
 :is(body.no-webgl, html:not(.js) body) .chapter :is(.pubs li, .card span) { display: grid; }
 :is(body.no-webgl, html:not(.js) body) .chapter .pubs { display: block; }

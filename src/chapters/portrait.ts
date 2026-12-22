@@ -33,6 +33,12 @@ export function sample(img: Img, u: number, v: number, ch: number) {
   return (a * (1 - fy) + b * fy) / 255
 }
 
+/** Black-and-white sample of the photo at uv: linear luminance (Rec. 709). */
+export function sampleGray(img: Img, u: number, v: number, out: Color) {
+  out.setRGB(sample(img, u, v, 0), sample(img, u, v, 1), sample(img, u, v, 2), SRGBColorSpace)
+  return 0.2126 * out.r + 0.7152 * out.g + 0.0722 * out.b
+}
+
 /**
  * Soft elliptical vignette around the head and shoulders: 1 in the middle,
  * falling to 0 well before the photo's borders, so no edge is ever visible.
@@ -82,12 +88,11 @@ export async function samplePortrait(count: number, photoUrl: string, depthUrl: 
     // Soften the silhouette: fewer points where depth is falling off.
     if (d < DEPTH_CUTOFF * 1.4 && Math.random() > (d - DEPTH_CUTOFF) / (DEPTH_CUTOFF * 0.4)) continue
 
-    // The photo's own colour (linear, like the rest of the scene), brighter towards the camera.
-    tint.setRGB(sample(photo, u, v, 0), sample(photo, u, v, 1), sample(photo, u, v, 2), SRGBColorSpace)
-    const k = (0.55 + 0.55 * d) * 1.1
-    col[n * 3] = tint.r * k
-    col[n * 3 + 1] = tint.g * k
-    col[n * 3 + 2] = tint.b * k
+    // The photo in black and white (linear, like the rest of the scene), brighter towards the camera.
+    const g = sampleGray(photo, u, v, tint) * (0.55 + 0.55 * d) * 1.1
+    col[n * 3] = g
+    col[n * 3 + 1] = g
+    col[n * 3 + 2] = g
 
     // Visible share, with brightness fading further out for a soft falloff.
     vis[n] = Math.random() < PORTRAIT_SHARE ? 0.35 + 0.65 * w : 0

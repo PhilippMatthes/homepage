@@ -15,7 +15,7 @@ export function applyMood(p: number, root: HTMLElement) {
  * `threshold` is the luminance where glow starts.
  */
 const BLOOM: Array<{ p: number; intensity: number; threshold: number }> = [
-  { p: 0.0, intensity: 0.8, threshold: 0.5 }, // cover portrait (full-colour photo: bloom only the highlights)
+  { p: 0.0, intensity: 0.8, threshold: 0.5 }, // cover portrait (black-and-white photo: bloom only the highlights)
   { p: 0.1, intensity: 1.0, threshold: 0.22 }, // 3D & shaders
   { p: 0.2, intensity: 0.8, threshold: 0.27 }, // datacenter hall
   { p: 0.45, intensity: 0.9, threshold: 0.25 }, // rack, server, agents
